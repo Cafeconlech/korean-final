@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>중1 국어 기말 빨간펜</title>
+<title>국어 기말 레벨업</title>
 <meta name="robots" content="noindex">
-<meta property="og:title" content="중1 국어 기말 빨간펜">
-<meta property="og:description" content="틀린 패턴 배우기 · 한 문제씩 풀기 · 모의고사 3회">
+<meta property="og:title" content="국어 기말 레벨업">
+<meta property="og:description" content="규칙 열쇠 5개 · 한 문제씩 · 모의고사 3회">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#e9eeec;--paper:#fff;--ink:#1b2a2a;--sub:#566665;--line:#cbd6d3;--soft:#f2f6f4;--green:#1d5b4c;--on:#fff;--red:#d42f26;--redsoft:#fdecea;--oksoft:#e2f1ea;
+:root{color-scheme:light;--bg:#e9eeec;--paper:#fff;--ink:#1b2a2a;--sub:#566665;--line:#cbd6d3;--soft:#f2f6f4;--green:#1d5b4c;--on:#fff;--red:#c25e0c;--redsoft:#fff1e2;--gold:#f4b400;--oksoft:#e2f1ea;
 --a:#1d5b4c;--ab:#d9ede4;--b:#a83a00;--bb:#ffe3cf;--c:#44587a;--cb:#e1e8f3;--mark:#fff3b0}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111a19;--paper:#1a2625;--ink:#e6eeec;--sub:#9fb1ae;--line:#33433f;--soft:#21302e;--green:#7fd0b6;--on:#0e1f1a;--red:#ff7a6e;--redsoft:#3d2220;--oksoft:#1b3a30;--a:#8fdcc2;--ab:#1c4337;--b:#ffb184;--bb:#4d2a15;--c:#b2c5e8;--cb:#2a3750;--mark:#5a4f15}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111a19;--paper:#1a2625;--ink:#e6eeec;--sub:#9fb1ae;--line:#33433f;--soft:#21302e;--green:#7fd0b6;--on:#0e1f1a;--red:#ffb067;--redsoft:#3a2914;--gold:#ffd34d;--oksoft:#1b3a30;--a:#8fdcc2;--ab:#1c4337;--b:#ffb184;--bb:#4d2a15;--c:#b2c5e8;--cb:#2a3750;--mark:#5a4f15}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 button,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;text-align:inherit}
@@ -24,12 +24,12 @@ p{margin:0 0 10px}small,.s{font-size:.875rem;color:var(--sub)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>.g{flex:1}
 nav{position:fixed;inset:auto 0 0;background:var(--paper);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav button{flex:1;max-width:136px;min-height:60px;padding:0 2px;text-align:center;font-size:.85rem;font-weight:500;color:var(--sub);border-top:3px solid transparent}
-nav button.on{color:var(--green);font-weight:700;border-color:var(--red)}
+nav button.on{color:var(--green);font-weight:700;border-color:var(--green)}
 .list{display:grid;gap:8px}.li{display:flex;align-items:center;gap:12px;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:13px 15px}
 .li .g{flex:1;min-width:0}.li b{display:block;line-height:1.4}.li .s{display:block;line-height:1.5}.li .r{flex:none;font-variant-numeric:tabular-nums;font-weight:600;color:var(--green)}.li .r.bad{color:var(--red)}
 .sheet{display:grid;grid-template-columns:repeat(10,1fr);gap:8px 4px;margin:14px 0 6px}
 .sheet div{position:relative;aspect-ratio:1;max-height:44px;display:grid;place-items:center;font-weight:600;font-variant-numeric:tabular-nums}
-.sheet svg,.mark svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round}
+.sheet svg,.mark svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--green);stroke-width:2.4;stroke-linecap:round}.sheet svg.t,.mark svg.t{stroke:var(--red);stroke-width:2;opacity:.8}
 .pen{stroke-dasharray:200;animation:pen .5s ease-out both}@keyframes pen{from{stroke-dashoffset:200}}
 @media(prefers-reduced-motion:reduce){.pen{animation:none}}
 .qh{display:flex;gap:10px;font-weight:600;font-size:1.06rem;line-height:1.55}
@@ -46,7 +46,7 @@ button.o:hover{background:var(--soft)}.o .n{flex:none;width:26px;height:26px;bor
 .o.ok{background:var(--oksoft);border-color:var(--green)}.o.ok .n{background:var(--green);color:var(--on);border-color:var(--green)}
 .o.no{background:var(--redsoft);border-color:var(--red)}.o.no .n{background:var(--red);color:var(--paper);border-color:var(--red)}
 .o em{display:block;font-style:normal;font-size:.9rem;color:var(--sub);line-height:1.5}.o.ok em,.o.no em{color:var(--ink)}
-.ex{border-top:2px solid var(--red);margin-top:14px;padding-top:12px}.ex .v{font-weight:700;color:var(--red);font-size:1.1rem}
+.ex{border-top:2px solid var(--green);margin-top:14px;padding-top:12px}.ex .v{font-weight:700;color:var(--green);font-size:1.1rem}.ex .v.t{color:var(--red)}
 .rule{background:var(--mark);padding:11px 14px;border-radius:6px}
 .mo{display:inline-flex;flex-wrap:wrap;gap:4px;vertical-align:middle;margin:5px 6px 5px 0}.mo span{display:inline-grid;text-align:center;padding:3px 9px;border-radius:5px;font-weight:600;line-height:1.35}.mo small{font-size:.75rem;font-weight:500;color:inherit}
 .c자실{background:var(--ab);color:var(--a)}.c의실{background:var(--bb);color:var(--b)}.c의형{background:var(--cb);color:var(--c)}
@@ -56,14 +56,21 @@ ol.steps{padding-left:22px}ol.steps li{margin-bottom:8px}ul{padding-left:20px;ma
 .sk{padding:10px 0;border-bottom:1px solid var(--line)}.sk:last-child{border:0}.sk .row{justify-content:space-between;margin-bottom:5px;flex-wrap:nowrap}.sk b{flex:none}
 .chips{display:flex;gap:7px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:var(--paper);border-radius:22px;min-height:44px;padding:6px 15px;font-size:.93rem}.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .top{position:sticky;top:0;z-index:4;background:var(--bg);padding:10px 0;display:flex;gap:10px;align-items:center;justify-content:space-between;font-variant-numeric:tabular-nums}
-.score{font-size:3.4rem;font-weight:700;line-height:1.1;color:var(--red);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.score{font-size:3.4rem;font-weight:700;line-height:1.1;color:var(--green);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
 textarea{width:100%;min-height:120px;border:1px solid var(--sub);border-radius:6px;background:var(--paper);padding:12px;line-height:1.7}
 .drill{text-align:center;font-size:1.9rem;line-height:1.5;font-weight:700;padding:34px 8px}mark{background:var(--mark);color:inherit;padding:2px 5px;border-radius:5px}
 .dopt{display:grid;gap:8px}.dopt .btn{flex-direction:column;gap:0;line-height:1.4;text-align:center}.dopt .btn.ok{background:var(--oksoft);border:2px solid var(--green)}.dopt .btn.no{background:var(--redsoft);border:2px solid var(--red)}
 label.ck{display:flex;gap:10px;padding:9px 0;align-items:flex-start}label.ck input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--green)}
 .back{min-height:44px;color:var(--sub);font-weight:500;padding:0}.omr{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}.omr button{min-height:40px;padding:0;border:1px solid var(--line);border-radius:5px;text-align:center;font-size:.9rem;background:var(--paper)}.omr .d{background:var(--ink);color:var(--paper)}.omr .f{box-shadow:inset 0 -5px 0 var(--red)}
+.hero{background:linear-gradient(135deg,var(--ab),var(--paper) 70%);border-color:var(--green)}
+.goal{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 0 8px;font-variant-numeric:tabular-nums}.goal b{font-size:3rem;line-height:1;color:var(--green);letter-spacing:-.03em}.goal span{color:var(--sub)}.goal .up{background:var(--green);color:var(--on);border-radius:20px;padding:2px 11px;font-weight:700;font-size:.95rem}
+.keys{display:grid;gap:6px;margin:14px 0}.key{display:flex;gap:10px;align-items:center;width:100%;min-height:48px;padding:8px 12px;border-radius:9px;border:1px dashed var(--sub);background:var(--paper)}
+.key .kc{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--soft);color:var(--sub)}.key .g{flex:1}.key small{display:block}
+.key.on{border:1px solid var(--green);background:var(--oksoft)}.key.on .kc{background:var(--green);color:var(--on)}.key.next{border:2px solid var(--green)}
+.chiprow{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 14px}.tag{display:inline-block;border-radius:20px;padding:3px 11px;font-size:.85rem;font-weight:600;background:var(--paper);border:1px solid var(--line)}.tag.d{background:var(--green);color:var(--on);border-color:var(--green)}
+.good{border-left:4px solid var(--green)}
 </style></head><body><main id="app"></main>
-<nav id="nav"><button data-go="home">홈</button><button data-go="learn">배우기</button><button data-go="prac">한 문제씩</button><button data-go="mock">모의고사</button><button data-go="note">오답노트</button></nav>
+<nav id="nav"><button data-go="home">홈</button><button data-go="learn">배우기</button><button data-go="prac">한 문제씩</button><button data-go="mock">모의고사</button><button data-go="note">다시 잡기</button></nav>
 <script>
 // 모의고사 3세트. 보기는 "선지|그 선지 해설", a = 정답 번호(1~5)
 // 해설 속 [[나무=자실|-꾼=의형]] 은 형태소 블록으로 그려진다.
@@ -400,34 +407,34 @@ const DRILLS = {
 /* ── 개념 학습 ── */
 const LESSONS = [
  {id:'l1',n:'형태소, 질문 두 개로 끝내기',u:3,sk:['s1','s2'],dr:'d1',hot:'기출 2·3·5번',
-  h:`<h3>왜 틀렸을까</h3><p>2번에서 ‘-꾼’, 5번에서 ‘-가’를 골랐어요. 둘 다 <b>의존</b> 형태소는 맞아요. 그런데 문제는 <b>의존이면서 실질</b>을 물었죠. 조건 하나만 보고 고른 거예요.</p>
+  h:`<h3>작년의 함정</h3><p>2번에서 ‘-꾼’, 5번에서 ‘-가’를 골랐어요. 둘 다 <b>의존</b> 형태소는 맞아요. 그런데 문제는 <b>의존이면서 실질</b>을 물었죠. 조건 하나만 보고 고른 거예요.</p>
   <h3>질문을 따로따로 해요</h3><ol class="steps"><li><b>혼자 말할 수 있어?</b><br>그렇다 → 자립 / 아니다 → 의존</li><li><b>진짜 뜻이 있어?</b><br>그렇다 → 실질 / 문법적인 뜻만 → 형식</li></ol>
   <table><tr><th></th><th>실질</th><th>형식</th></tr><tr><th>자립</th><td class="c자실">명사, 부사 등<br>꽃, 매우, 새(옷)</td><td>없음!</td></tr><tr><th>의존</th><td class="c의실"><b>동사·형용사의 어간</b><br>지우-, 많-, 파랗-</td><td class="c의형">조사, 어미, 접사<br>가, -다, -꾼</td></tr></table>
   <p class="rule">“의존+실질”을 물으면 <b>동사·형용사를 찾아 어간을 고른다.</b><br>조각 뒤에 ‘-다’를 붙였을 때 <b>같은 뜻의 동사·형용사</b>가 되면 어간! 많+다 ⭕ 족+다 ✕</p><p>조사 ‘가’는 ‘가다’와 글자만 같아요. “나비가”의 ‘가’에는 ‘간다’는 뜻이 없죠? 5번에서 조심할 점이에요.</p>
   <h3>개수 셀 때 빠뜨리는 두 가지</h3><p>기출 3번의 답은 3개였어요. 2개를 골랐죠.</p><p>[[강=자실|물=자실|이=의형|매우=자실|파랗-=의실|-고=의형]]</p>
   <ul><li><b>합성어는 쪼개요.</b> 강물 → 강, 물</li><li><b>부사를 세요.</b> 매우, 아주, 몹시, 무척, 참, 꼭</li></ul><p>‘파랗다’는 뜻이 또렷해 보여도 어간 ‘파랗-’만 따로 쓸 수 없으니 자립이 아니에요.</p>`},
  {id:'l2',n:'단어 쪼개기와 붙임표',u:3,sk:['s3','s4'],dr:'d2',hot:'기출 4번',
-  h:`<h3>왜 틀렸을까</h3><p>4번에서 ‘발바닥: 발- + 바닥’을 골랐어요. 조각은 맞았지만 <b>붙임표</b>가 틀렸어요. ‘발’은 홀로 쓰는 말이라 붙임표가 필요 없어요.</p>
+  h:`<h3>작년의 함정</h3><p>4번에서 ‘발바닥: 발- + 바닥’을 골랐어요. 조각은 맞았지만 <b>붙임표</b>가 틀렸어요. ‘발’은 홀로 쓰는 말이라 붙임표가 필요 없어요.</p>
   <h3>붙임표(-)의 뜻</h3><p>“이쪽에 다른 말이 꼭 붙어야 해요”라는 표시예요.</p>
   <table><tr><th>앞에 붙는 접사</th><td>맨-, 풋-, 햇-, 덧-, 헛-, 민-, 개-, 새-</td></tr><tr><th>뒤에 붙는 접사</th><td>-꾼, -개, -질, -님, -보, -이, -쟁이, -둥이, -꾸러기, -족</td></tr><tr><th>어간</th><td>지우-, 먹-, 높-</td></tr><tr><th>홀로 쓰는 말</th><td>붙임표 없음. 발, 바닥, 소금</td></tr></table>
   <p class="rule">숨은 <b>ㄹ</b> 되살리기: <b>딸</b>+-님 → 따님, <b>바늘</b>+-질 → 바느질, <b>솔</b>+나무 → 소나무, <b>하늘</b>+-님 → 하느님, <b>활</b>+살 → 화살</p>
   <h3>단일어 · 합성어 · 파생어</h3><p>이 부분은 기출 6, 7번을 맞혔어요. 지금 방법 그대로 하면 돼요!</p>
   <ul><li><b>단일어</b>: 어근 하나 (하늘, 덥다)</li><li><b>합성어</b>: 어근+어근 (쌀밥, 뛰놀다)</li><li><b>파생어</b>: 어근+접사 (맨발, 울보)</li><li><b>복합어</b> = 합성어 + 파생어</li></ul><p>‘덥다’의 ‘-다’는 어미예요. 접사가 아니니 단일어!</p>`},
  {id:'l3',n:'새말이 만들어지는 네 가지 방식',u:3,sk:['s5','s6'],dr:'d3',hot:'기출 8·9번',
-  h:`<h3>왜 틀렸을까</h3><p>8번에서는 합성 속에 <b>누리꾼</b>(파생)을 넣었고, 9번에서는 쫄볶이의 짝으로 <b>강추, 아점</b>을 골랐어요.</p>
+  h:`<h3>작년의 함정</h3><p>8번에서는 합성 속에 <b>누리꾼</b>(파생)을 넣었고, 9번에서는 쫄볶이의 짝으로 <b>강추, 아점</b>을 골랐어요.</p>
   <table><tr><th>방식</th><th>예</th></tr><tr><th>합성<br><small>어근+어근</small></th><td>둘레길, 소금빵, 누리집, 금손</td></tr><tr><th>파생<br><small>어근+접사</small></th><td>누리<b>꾼</b>, 캠핑<b>족</b>, 알뜰<b>족</b></td></tr><tr><th>앞+앞</th><td><b>먹</b>는 <b>방</b>송, <b>생</b>일 <b>파</b>티, <b>강</b>력 <b>추</b>천, <b>아</b>침 <b>점</b>심</td></tr><tr><th>앞+뒤</th><td><b>쫄</b>면 떡<b>볶이</b>, <b>엄</b>마 아<b>빠</b>, <b>네트</b>워크 에<b>티켓</b></td></tr></table>
   <p class="rule">① 뒤 조각을 혼자 말해 보기: 집 ⭕ 길 ⭕ 빵 ⭕ → 합성 / 꾼 ✕ 족 ✕ → 파생</p>
   <p class="rule">② 줄인 말은 원래 말을 펼쳐 쓰고, <b>뒷말에서 남은 글자의 위치</b>만 보기</p>
   <p>아점: 아침 + <b>점</b>심 → 뒷말의 앞 → <b>앞+앞</b><br>쫄볶이: 쫄면 + 떡<b>볶이</b> → 뒷말의 뒤 → <b>앞+뒤</b></p>
   <p>9번 선지에는 <b>섞인 짝</b>도 있었어요. ‘생파, 열공, 라볶이’에서 라볶이만 앞+뒤예요. 하나라도 다르면 지워요.</p>`},
  {id:'l4',n:'어휘의 양상: 세대 · 분야 · 매체',u:3,sk:['s7','s8','s9'],hot:'기출 10번, 논술형',
-  h:`<h3>왜 틀렸을까</h3><p>10번 대화에는 ‘처서’와 ‘그믐’이 나와요. 그래서 “절기와 관련한 어휘”를 골랐죠. 그런데 밑줄은 <b>별고, 무탈, 자제</b>에 있었어요. 셋 다 한자어예요.</p>
+  h:`<h3>작년의 함정</h3><p>10번 대화에는 ‘처서’와 ‘그믐’이 나와요. 그래서 “절기와 관련한 어휘”를 골랐죠. 그런데 밑줄은 <b>별고, 무탈, 자제</b>에 있었어요. 셋 다 한자어예요.</p>
   <p class="rule">“밑줄 친 부분은~” 문제는 <b>밑줄 친 말만 따로 옮겨 적고</b> 선지를 읽기</p>
   <table><tr><th>노년층</th><td><b>한자어</b>: 별고(특별한 사고), 무탈(탈이 없음), 자제(남의 자식을 높인 말)<br><b>전통 생활 문화</b>: 처서, 그믐, 동지</td></tr><tr><th>청소년층</th><td>줄임말과 새말: 생파, 스카, 찐친</td></tr><tr><th>전문 분야</th><td><b>전문어</b>: 같은 분야 사람끼리 정확하고 효율적인 소통</td></tr><tr><th>인터넷 매체</th><td>줄임(울, 넘) / 발음 변형(좋당) / 소리·동작(짝짝, 꾸벅) / 유행하는 새말(꿀팁, 찐맛집)</td></tr></table>
   <h3>논술형 만점 만들기</h3><p>답안의 이유와 문장 형식은 좋았어요. 고칠 곳은 한 낱말. ‘전문용어’가 아니라 교과서 용어 <b>‘전문어’</b>로 써요. 2점이 걸린 낱말이에요.</p>
   <p class="rule">의사는 (나)와 달리 (가)에서 간호사에게 <b>전문어</b>를 사용했는데, 이는 같은 분야의 사람끼리 <b>정확하고 효율적으로 소통</b>할 수 있기 때문이다.</p><p>주어진 문장 틀은 한 글자도 빼지 말고 옮긴 다음 [A], [B]만 채워요.</p>`},
  {id:'l5',n:'매체 비교 글: 주인 바꿔치기 막기',u:4,sk:['s10','s11'],hot:'기출 12번',
-  h:`<h3>왜 틀렸을까</h3><p>12번에서 “하나의 주제를 집중해서 다룬다”는 선지에 ⭕를 쳤어요. 본문에 있는 말은 맞는데, <b>텔레비전</b>이 아니라 <b>개인 인터넷 방송</b>의 특징이었어요. 그리고 ‘공통점’ 선지에는 ✕를 쳤는데, 그 내용은 (가) 문단에 있었어요.</p>
+  h:`<h3>작년의 함정</h3><p>12번에서 “하나의 주제를 집중해서 다룬다”는 선지에 ⭕를 쳤어요. 본문에 있는 말은 맞는데, <b>텔레비전</b>이 아니라 <b>개인 인터넷 방송</b>의 특징이었어요. 그리고 ‘공통점’ 선지에는 ✕를 쳤는데, 그 내용은 (가) 문단에 있었어요.</p>
   <ol class="steps"><li>선지의 <b>주어</b>에 동그라미</li><li>본문에서 <b>그 주어의 문단</b>으로 가기</li><li>근거 문장에 밑줄을 긋고 선지 번호 적기</li></ol>
   <table><tr><th></th><th>텔레비전 방송</th><th>개인 인터넷 방송</th></tr><tr><th>만드는 사람</th><td>방송사의 여러 전문가</td><td>개인이 도맡는 경우가 많음</td></tr><tr><th>내용</th><td>대중적, 다양한 주제</td><td>한 주제를 집중해서</td></tr><tr><th>소통</th><td>대체로 일방적</td><td>실시간 쌍방향(채팅, 댓글)</td></tr><tr><th>영향력</th><td>여론, 문화 형성</td><td>빠르게 커지는 중, 청소년에게 큼</td></tr><tr><th>공통점</th><td colspan="2">다양한 영상 콘텐츠를 제공함<br>생각과 행동에 영향을 줌 → 따져 보며 시청</td></tr></table>
   <h3>구성과 제목</h3><p>13~15번은 모두 맞혔어요. 처음(화제 소개) / 중간(비교) / 끝(당부), 소제목은 한 부분, 표제는 글 전체!</p>`},
@@ -469,12 +476,12 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const LAB={자실:'자립·실질',의실:'의존·실질',의형:'의존·형식'};
 const fmt=s=>s.replace(/\[\[(.+?)\]\]/g,(_,x)=>'<span class="mo">'+x.split('|').map(p=>{const[a,b]=p.split('=');return`<span class="c${b}">${a}<small>${LAB[b]}</small></span>`}).join('')+'</span>').replace(/<보기>/g,'&lt;보기&gt;').replace(/<조건>/g,'&lt;조건&gt;');
 const CIR='<svg viewBox="0 0 40 40" aria-hidden="true"><path class="pen" d="M25 5C12 1 3 11 4 22c1 11 12 16 22 13 10-3 13-15 8-23C31 6 24 4 18 6"/></svg>';
-const SLA='<svg viewBox="0 0 40 40" aria-hidden="true"><path class="pen" d="M33 4 8 37"/></svg>';
+const SLA='<svg class="t" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" stroke-dasharray="3 5"/></svg>';
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const mmss=s=>(s<0?'-':'')+String(Math.abs(s)/60|0).padStart(2,'0')+':'+String(Math.abs(s)%60).padStart(2,'0');
 const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
 const back=(h,t)=>`<button class="back" data-go="${h}">← ${t}</button>`;
-const rec=(id,pick,ok)=>{const r=S.q[id]||(S.q[id]={n:0,ok:0});r.n++;if(ok)r.ok++;r.last=ok?1:0;r.pick=pick;save()};
+const rec=(id,pick,ok)=>{const D0=S.day||(S.day={});D0[today()]=(D0[today()]||0)+1;const r=S.q[id]||(S.q[id]={n:0,ok:0});r.n++;if(ok)r.ok++;r.last=ok?1:0;r.pick=pick;save()};
 const wrongIds=()=>Object.keys(S.q).filter(id=>S.q[id].last===0&&ALL[id]);
 const pastSet=new Set(PAST.map(p=>p.n));
 let tick=null,P=null,D=null;
@@ -495,47 +502,53 @@ function qCard(q,no,o={}){
   return h+'</div>';
 }
 const passBox=(p,open)=>p?(open?`<div class="pass">${PASS[p]}</div>`:`<details><summary>지문 다시 보기</summary><div class="pass">${PASS[p]}</div></details>`):'';
-function exBox(q,pick){const ok=pick===q.a;return`<div class="ex"><p class="v">${ok?'맞았어요':pick?'아쉬워요':'답을 고르지 않았어요'}</p><p>${fmt(q.ex)}</p>${ok?'':`<p class="rule" style="margin:0">${SKILLS[q.t].fb}</p>`}</div>`}
+function exBox(q,pick){const ok=pick===q.a;return`<div class="ex"><p class="v ${ok?'':'t'}">${ok?CHEER[(q.id.length+pick)%CHEER.length]:pick?'괜찮아요, 지금 알면 시험에서 맞혀요':'답을 고르지 않았어요'}</p><p>${fmt(q.ex)}</p>${ok?'':`<p class="rule" style="margin:0">${SKILLS[q.t].fb}</p>`}</div>`}
 
 /* 홈 */
+const KEYS=[['l1','형태소는 질문 두 개로',['s1','s2'],'+3문제'],['l2','붙임표는 접사·어간에만',['s3'],'+1문제'],['l3','새말 네 가지 방식',['s5','s6'],'+2문제'],['l4','밑줄 친 말만 보기',['s7'],'+1문제'],['l5','선지의 주어 확인',['s10'],'+1문제']];
+const keyOn=k=>S.les[k[0]]&&Object.keys(S.q).filter(id=>ALL[id]&&k[2].includes(ALL[id].t)&&S.q[id].last===1).length>=2;
+const today=()=>new Date().toISOString().slice(0,10);
 function vHome(){
   const st=skillStat(),w=wrongIds().length,tot=Object.keys(S.q).length;
   const done=MOCKS.map(m=>S.hist.filter(h=>h.set===m.id).pop());
-  const nextL=LESSONS.find(l=>l.u!==2&&l.id!=='l6'&&!S.les[l.id]),nm=MOCKS.find((m,i)=>!done[i]);
-  const cur=MOCKS.find(m=>S.ex[m.id]);
-  const todo=cur?['exam/'+cur.id,'풀던 모의고사 이어 하기',cur.title]:nextL?['l/'+nextL.id,'먼저 배우기',nextL.n]:w>=5?['note','오답 다시 풀기',`아직 해결하지 못한 문제 ${w}개`]:nm?['mock',nm.title+' 풀기','45분, 객관식 19문항과 논술형 1문항']:['note','오답노트 마무리',w?`남은 문제 ${w}개`:'모두 해결했어요'];
-  app.innerHTML=`<h1>중1 국어 기말 빨간펜</h1><p class="s">시험 기간 12월 7일(월)~9일(수) · 범위 3단원, 4단원</p>
-  <div class="paper"><b>작년 기출 채점 결과: 19문항 중 11개</b>
-  <div class="sheet" role="img" aria-label="틀린 문제 2, 3, 4, 5, 8, 9, 10, 12번">${Array.from({length:19},(_,i)=>`<div>${i+1}${pastSet.has(i+1)?SLA:CIR}</div>`).join('')}</div>
-  <p style="margin:14px 0 0">틀린 8개 가운데 <b>6개가 ‘단어의 짜임’</b>이에요. 규칙 몇 개만 바로잡으면 한꺼번에 맞힐 수 있어요.</p>
-  <button class="btn w" style="margin-top:12px" data-go="past">틀린 이유 자세히 보기</button></div>
+  const on=KEYS.map(keyOn),nk=on.filter(Boolean).length,nextK=KEYS.find((k,i)=>!on[i]);
+  const best=Math.max(11,...S.hist.map(h=>score(h).ok)),dd=Math.round((new Date(2026,11,7)-new Date(new Date().toDateString()))/864e5),td=(S.day||{})[today()]||0;
+  const nm=MOCKS.find((m,i)=>!done[i]),cur=MOCKS.find(m=>S.ex[m.id]);
+  const todo=cur?['exam/'+cur.id,'풀던 모의고사 이어 하기',cur.title]:nextK?['l/'+nextK[0],`열쇠 ${KEYS.indexOf(nextK)+1} 열기: ${nextK[1]}`,S.les[nextK[0]]?'개념은 읽었어요. 문제 2개만 맞히면 열려요':'개념 읽고 문제 2개 맞히기, 5분이면 돼요']:w>=5?['note','다시 잡기',`한 번 더 풀면 내 것이 되는 문제 ${w}개`]:nm?['mock',nm.title+' 도전','45분, 실전처럼 풀어 봐요']:['note','마무리 점검',w?`남은 문제 ${w}개`:'준비 끝! 자신 있게 시험 보러 가요'];
+  app.innerHTML=`<h1>국어 기말 레벨업</h1><div class="chiprow">${dd>0?`<span class="tag d">시험까지 D-${dd}</span>`:dd===0?'<span class="tag d">오늘 시험! 할 수 있어요</span>':''}<span class="tag">범위 3·4단원</span>${td?`<span class="tag">오늘 ${td}문제 풀었어요</span>`:''}</div>
+  <div class="paper hero"><span class="s">이번 기말 목표</span>
+  <div class="goal"><b>17<small style="font-size:1.3rem">/19</small></b><span>지금 최고 ${best}개</span>${best>11?`<span class="up">+${best-11} 올랐어요</span>`:''}</div>
+  <p style="margin:0">작년에 놓친 문제는 대부분 <b>규칙 다섯 개</b>에서 나왔어요. 열쇠를 하나 열 때마다 맞힐 수 있는 문제가 늘어나요.</p>
+  <div class="keys">${KEYS.map((k,i)=>`<button class="key ${on[i]?'on':k===nextK?'next':''}" data-go="l/${k[0]}"><span class="kc">${on[i]?'✓':i+1}</span><span class="g"><b>${k[1]}</b><small class="s">${on[i]?'열었어요!':k[3]}</small></span></button>`).join('')}</div>
+  <div class="row" style="flex-wrap:nowrap"><div class="bar g"><i style="width:${nk*20}%"></i></div><b>열쇠 ${nk}/5</b></div></div>
   <h2>지금 할 일</h2><button class="li" data-go="${todo[0]}"><span class="g"><b>${todo[1]}</b><span class="s">${todo[2]}</span></span><span class="r">시작</span></button>
-  <h2>공부 순서</h2><div class="list">
-  <button class="li" data-go="learn"><span class="g"><b>1. 틀린 패턴과 문법 배우기</b><span class="s">개념 ${LESSONS.length}개, 빠른 드릴 4종</span></span><span class="r">${Object.keys(S.les).length}/${LESSONS.length}</span></button>
-  <button class="li" data-go="prac"><span class="g"><b>2. 한 문제씩 풀고 해설 보기</b><span class="s">약점부터 나와요</span></span><span class="r">${PRACTICE.filter(q=>S.q[q.id]).length}/${PRACTICE.length}</span></button>
-  <button class="li" data-go="mock"><span class="g"><b>3. 모의고사 3회</b><span class="s">한꺼번에 풀고 채점, 분석, 오답 피드백</span></span><span class="r">${done.filter(Boolean).length}/3</span></button></div>
-  ${tot?`<h2>영역별 상태</h2><div class="paper">${skillBars(st)}</div>`:''}`;
+  <h2>공부 방법</h2><div class="list">
+  <button class="li" data-go="learn"><span class="g"><b>배우기</b><span class="s">규칙 개념 ${LESSONS.length}개와 1분 드릴</span></span><span class="r">${Object.keys(S.les).length}/${LESSONS.length}</span></button>
+  <button class="li" data-go="prac"><span class="g"><b>한 문제씩</b><span class="s">고르면 바로 해설이 나와요</span></span><span class="r">${PRACTICE.filter(q=>S.q[q.id]).length}/${PRACTICE.length}</span></button>
+  <button class="li" data-go="mock"><span class="g"><b>모의고사 3회</b><span class="s">실전처럼 풀고 점수 올리기</span></span><span class="r">${done.filter(Boolean).length}/3</span></button>
+  <button class="li" data-go="past"><span class="g"><b>작년 시험 분석</b><span class="s">잘한 점과 함정 다섯 가지</span></span></button></div>
+  ${tot?`<h2>영역별 실력</h2><div class="paper">${skillBars(st)}</div>`:''}`;
 }
 
 /* 기출 분석 */
 function vPast(){
   const by=[['3단원 (1) 단어의 짜임','1~9번',9,3],['3단원 (2) 어휘의 양상','10~11번, 논술형','2',1],['4단원 (1) 대중매체와 개인 인터넷 방송','12~15번',4,3],['4단원 (2) 주장하는 글 쓰기','16~19번',4,4]];
-  app.innerHTML=back('home','홈')+`<h1>기출 분석</h1><p>작년 시험은 3단원과 4단원에서만 나왔고, 문제 순서도 단원 순서와 같았어요.</p>
+  app.innerHTML=back('home','홈')+`<h1>작년 시험 분석</h1><p>작년 시험은 3단원과 4단원에서만 나왔고, 문제 순서도 단원 순서와 같았어요.</p><h2>이미 잘하는 것</h2><div class="paper good"><ul style="margin:0"><li><b>주장하는 글 4문제 모두 정답.</b> 4단원 뒷부분은 지금 실력 그대로면 돼요.</li><li><b>단일어·합성어·파생어(6, 7번) 정답.</b> 단어를 나누는 눈은 이미 있어요.</li><li><b>선지마다 ⭕ ✕ △ 표시.</b> 고수들이 쓰는 방법이에요.</li><li><b>45분 시험을 23분에.</b> 시간이 넉넉하니 다시 볼 여유가 있어요.</li></ul></div>
   <h2>어디서 얼마나 나왔나</h2><div class="paper">${by.map(b=>`<div class="sk"><div class="row"><span>${b[0]}<br><small>${b[1]}</small></span><b>${b[3]}/${b[2]}</b></div><div class="bar"><i class="${b[3]/b[2]<.6?'bad':''}" style="width:${b[3]/b[2]*100}%"></i></div></div>`).join('')}</div>
-  <h2>출제 패턴 다섯 가지</h2><div class="paper"><ol class="steps" style="margin:0">
+  <h2>선생님이 좋아하는 함정 다섯 가지</h2><div class="paper"><ol class="steps" style="margin:0">
   <li><b>조건 두 개 겹치기</b><br>“의존이면서 실질인 것”. 2번과 5번, 두 번이나 나왔어요.</li>
   <li><b>몇 개인지 세기</b><br>하나만 빠뜨려도 틀려요. 3번, 7번.</li>
   <li><b>~끼리 묶인 것</b><br>하나만 다른 짝을 슬쩍 섞어요. 6번, 8번, 9번.</li>
   <li><b>밑줄 친 부분만 묻기</b><br>밑줄 밖의 낱말로 만든 함정 선지가 있어요. 10번.</li>
   <li><b>주어 바꿔치기</b><br>두 대상을 비교하는 글에서 특징의 주인을 바꿔요. 12번.</li></ol></div>
-  <h2>틀린 8문제</h2><div class="list">${PAST.map(p=>`<div class="paper" style="margin:0"><div class="row"><span class="mark">${p.n}${SLA}</span><b class="g" style="margin-left:8px">${SKILLS[p.t].n}</b></div><p style="margin:12px 0 4px">고른 답 <b style="color:var(--red)">${p.me}</b> · 정답 <b style="color:var(--green)">${p.ans}</b></p><p>${p.why}</p><div class="row"><button class="btn" data-go="l/${SKILLS[p.t].les}">개념 배우기</button><button class="btn" data-start="${p.t}">비슷한 문제 풀기</button></div></div>`).join('')}</div>
-  <h2>시험 보는 방법도 하나 바꿔요</h2><div class="paper"><p>45분 시험을 <b>23분</b> 만에 끝냈어요. 빨리 푸는 건 큰 장점이에요! 남은 22분에 이렇게 다시 봐요.</p><ol class="steps"><li>1~9번 문법은 <b>형태소를 다시 쪼개서</b> 확인</li><li>△ 표시한 선지만 다시 읽기</li><li>“않은”, “~끼리”, “밑줄 친”에 동그라미를 쳤는지 확인</li></ol><p style="margin:0">선지마다 ⭕ ✕ △를 적는 습관은 아주 좋아요. 계속 해요.</p></div>`;
+  <h2>다시 잡을 8문제</h2><p class="s">규칙 하나씩만 고치면 돼요.</p><div class="list">${PAST.map(p=>`<div class="paper" style="margin:0"><div class="row"><span class="mark">${p.n}${SLA}</span><b class="g" style="margin-left:8px">${SKILLS[p.t].n}</b></div><p style="margin:12px 0 4px">그때 고른 답 <b>${p.me}</b> → 정답 <b style="color:var(--green)">${p.ans}</b></p><p>${p.why}</p><div class="row"><button class="btn" data-go="l/${SKILLS[p.t].les}">개념 배우기</button><button class="btn" data-start="${p.t}">비슷한 문제 풀기</button></div></div>`).join('')}</div>
+  <h2>남는 22분 쓰는 법</h2><div class="paper"><p>빨리 푸는 건 큰 장점이에요! 남는 시간에 이렇게 한 번 더 보면 점수가 바로 올라요.</p><ol class="steps"><li>1~9번 문법은 <b>형태소를 다시 쪼개서</b> 확인</li><li>△ 표시한 선지만 다시 읽기</li><li>“않은”, “~끼리”, “밑줄 친”에 동그라미를 쳤는지 확인</li></ol><p style="margin:0">선지마다 ⭕ ✕ △를 적는 습관은 아주 좋아요. 계속 해요.</p></div>`;
 }
 
 /* 배우기 */
 function vLearn(){
   const L=two=>LESSONS.filter(l=>(l.u===2)===two).map(l=>`<button class="li" data-go="l/${l.id}"><span class="g"><b>${l.n}</b><span class="s">${l.hot}</span></span><span class="r">${S.les[l.id]?'읽음':''}</span></button>`).join('');
-  app.innerHTML=`<h1>배우기</h1><p>기출에서 틀린 순서대로 정리했어요.</p><div class="list"><button class="li" data-go="past"><span class="g"><b>기출 분석</b><span class="s">출제 패턴과 틀린 8문제</span></span></button>${L(false)}</div>
+  app.innerHTML=`<h1>배우기</h1><p>점수가 많이 오르는 순서대로 정리했어요.</p><div class="list"><button class="li" data-go="past"><span class="g"><b>작년 시험 분석</b><span class="s">잘한 점과 함정 다섯 가지</span></span></button>${L(false)}</div>
   <h2>빠른 드릴</h2><p class="s">한 판 12개. 1~2분이면 끝나요.</p><div class="list">${Object.keys(DRILLS).map(k=>`<button class="li" data-go="d/${k}"><span class="g"><b>${DRILLS[k].n}</b><span class="s">${DRILLS[k].d}</span></span><span class="r">${S.dr[k]!=null?'최고 '+S.dr[k]+'/12':''}</span></button>`).join('')}</div>
   <h2>2단원 번외</h2><p class="s">평가계획의 이번 시험 범위는 3·4단원이에요. 2단원이 시험에 나오는지 선생님께 확인하고 공부해요.</p><div class="list">${L(true)}</div>`;
 }
@@ -551,11 +564,11 @@ function vDrill(id){const d=DRILLS[id];if(!d)return go('learn');D={id,i:0,ok:0,m
 function drawD(pick){
   const d=DRILLS[D.id];
   if(D.i>=D.it.length){S.dr[D.id]=Math.max(S.dr[D.id]||0,D.ok);save();
-    app.innerHTML=back('learn','배우기')+`<h1>${d.n}</h1><div class="paper"><div class="score">${D.ok}<small>/12</small></div>${D.miss.length?`<p style="margin-top:10px"><b>다시 볼 것</b></p><ul>${D.miss.map(m=>`<li><b>${hl(m[0])}</b>: ${d.mc?m[1]:d.c.find(c=>c[0]===m[1])[1]+' ('+m[2]+')'}</li>`).join('')}</ul>`:'<p>모두 맞혔어요!</p>'}</div><button class="btn p w" data-d="re">한 판 더</button>`;return}
+    app.innerHTML=back('learn','배우기')+`<h1>${d.n}</h1><div class="paper"><div class="score">${D.ok}<small>/12</small></div>${D.miss.length?`<p style="margin-top:10px"><b>다시 볼 것</b></p><ul>${D.miss.map(m=>`<li><b>${hl(m[0])}</b>: ${d.mc?m[1]:d.c.find(c=>c[0]===m[1])[1]+' ('+m[2]+')'}</li>`).join('')}</ul>`:'<p>모두 맞혔어요! 이 규칙은 이제 내 거예요.</p>'}</div><button class="btn p w" data-d="re">한 판 더</button>`;return}
   const x=D.it[D.i],done=pick!=null;
   if(d.mc&&!D.opts)D.opts=shuf([x[1],...shuf(d.it.filter(y=>y[1]!==x[1]).map(y=>y[1])).slice(0,3)]);
   const os=d.mc?D.opts.map(o=>[o,o,'']):d.c;
-  app.innerHTML=`<div class="top">${back('learn','그만하기')}<b>${D.i+1} / 12</b></div><p class="s" style="text-align:center">${d.d}</p><div class="paper drill">${hl(x[0])}</div><div class="dopt">${os.map((o,i)=>`<button class="btn w ${done?(o[0]===x[1]?'ok':i===pick?'no':''):''}" ${done?'disabled style="opacity:1"':''} data-d="${i}">${o[1]}${o[2]?`<small>${o[2]}</small>`:''}</button>`).join('')}</div>${done?`<div class="ex" role="status"><p class="v">${os[pick][0]===x[1]?'맞았어요':'아쉬워요'}</p><p>${d.mc?x[0]+': '+x[1]:x[2]}</p><button class="btn p w" data-d="next">다음</button></div>`:''}`;
+  app.innerHTML=`<div class="top">${back('learn','그만하기')}<b>${D.i+1} / 12</b></div><p class="s" style="text-align:center">${d.d}</p><div class="paper drill">${hl(x[0])}</div><div class="dopt">${os.map((o,i)=>`<button class="btn w ${done?(o[0]===x[1]?'ok':i===pick?'no':''):''}" ${done?'disabled style="opacity:1"':''} data-d="${i}">${o[1]}${o[2]?`<small>${o[2]}</small>`:''}</button>`).join('')}</div>${done?`<div class="ex" role="status"><p class="v ${os[pick][0]===x[1]?'':'t'}">${os[pick][0]===x[1]?'맞았어요!':'이렇게 기억해요'}</p><p>${d.mc?x[0]+': '+x[1]:x[2]}</p><button class="btn p w" data-d="next">다음</button></div>`:''}`;
 }
 
 /* 한 문제씩 */
@@ -564,21 +577,21 @@ function order(qs){const g=[[],[],[]];qs.forEach(q=>{const r=S.q[q.id];g[!r?1:r.
 function start(list,from){if(!list.length)return;P={q:list.map(q=>q.id),i:0,ok:0,done:0,pick:null,from:from||'prac'};go('q')}
 function vPrac(){
   const cnt=k=>{const a=PRACTICE.concat(UNIT2).filter(q=>q.t===k);return[a.filter(q=>(S.q[q.id]||{}).last===1).length,a.length]};
-  const L=ks=>ks.map(k=>{const c=cnt(k);return`<button class="li" data-start="${k}"><span class="g"><b>${SKILLS[k].n}</b>${WEAK.includes(k)?'<span class="s">기출에서 틀린 유형</span>':''}</span><span class="r">${c[0]}/${c[1]}</span></button>`}).join('');
-  app.innerHTML=`<h1>한 문제씩</h1><p>답을 고르면 바로 해설이 나와요. 틀린 문제는 끝에서 한 번 더 나와요.</p><button class="btn p w" data-start="weak">약점 문제 15개 풀기</button>
+  const L=ks=>ks.map(k=>{const c=cnt(k);return`<button class="li" data-start="${k}"><span class="g"><b>${SKILLS[k].n}</b>${WEAK.includes(k)?'<span class="s">점수 올리기 좋은 유형</span>':''}</span><span class="r">${c[0]}/${c[1]}</span></button>`}).join('');
+  app.innerHTML=`<h1>한 문제씩</h1><p>답을 고르면 바로 해설이 나와요. 헷갈린 문제는 끝에서 한 번 더 나와서 확실히 내 것으로 만들어요.</p><button class="btn p w" data-start="weak">점수 올리는 15문제 풀기</button>
   <h2>유형 골라 풀기</h2><div class="list">${L(Object.keys(SKILLS).filter(k=>SKILLS[k].u!==2))}</div><h2>2단원 번외</h2><div class="list">${L(['s13','s14'])}</div>`;
 }
 function vQ(){
   if(!P)return go('prac');
-  if(P.i>=P.q.length){app.innerHTML=`<h1>다 풀었어요</h1><div class="paper"><div class="score">${P.ok}<small>/${P.done}</small></div><p style="margin:10px 0 0">한 번에 맞힌 문제 수예요. ${P.ok<P.done?'끝까지 틀린 문제는 오답노트에 있어요.':'모두 한 번에 맞혔어요!'}</p></div><div class="row"><button class="btn p g" data-go="${P.from}">돌아가기</button><button class="btn g" data-go="note">오답노트 보기</button></div>`;return}
+  if(P.i>=P.q.length){app.innerHTML=`<h1>다 풀었어요! 수고했어요</h1><div class="paper"><div class="score">${P.ok}<small>/${P.done}</small></div><p style="margin:10px 0 0">한 번에 맞힌 문제 수예요. ${P.ok<P.done?'두 번째에 맞힌 문제까지 합치면 전부 해냈어요.':'모두 한 번에 맞혔어요! 대단해요.'}</p></div><div class="row"><button class="btn p g" data-go="${P.from}">돌아가기</button><button class="btn g" data-go="home">열쇠 확인하기</button></div>`;return}
   const q=ALL[P.q[P.i]],d=P.pick!=null;
-  app.innerHTML=`<div class="top">${back(P.from,'그만하기')}<b>${P.i+1} / ${P.q.length}</b></div><p class="s">${SKILLS[q.t].n}${P.q.indexOf(q.id)<P.i?' · 틀린 문제 다시 풀기':''}</p>${passBox(q.p,!d)}<div class="paper">${qCard(q,P.i+1,{pick:P.pick,done:d})}${d?exBox(q,P.pick):''}</div>${d?`<button class="btn p w" data-next>${P.i+1<P.q.length?'다음 문제':'결과 보기'}</button>`:''}`;
+  app.innerHTML=`<div class="top">${back(P.from,'그만하기')}<b>${P.i+1} / ${P.q.length}</b></div><p class="s">${SKILLS[q.t].n}${P.q.indexOf(q.id)<P.i?' · 한 번 더!':''}</p>${passBox(q.p,!d)}<div class="paper">${qCard(q,P.i+1,{pick:P.pick,done:d})}${d?exBox(q,P.pick):''}</div>${d?`<button class="btn p w" data-next>${P.i+1<P.q.length?'다음 문제':'결과 보기'}</button>`:''}`;
 }
 
 /* 모의고사 */
 const setOf=id=>MOCKS.find(m=>m.id===id);
 function vMock(){
-  app.innerHTML=`<h1>모의고사</h1><p>작년 기출과 같은 순서와 배점이에요. 객관식 19문항(96점)과 논술형 1문항(4점), 45분.</p><div class="list">${MOCKS.map(m=>{const h=S.hist.filter(x=>x.set===m.id).pop(),c=S.ex[m.id];return`<div class="paper" style="margin:0"><div class="row"><div class="g"><b>${m.title}</b><br><span class="s">${m.sub}</span></div>${h?`<b style="color:var(--red);font-size:1.4rem">${score(h).tot}점</b>`:''}</div><div class="row" style="margin-top:12px"><button class="btn p g" data-go="exam/${m.id}">${c?'이어서 풀기':h?'다시 풀기':'시작하기'}</button>${h?`<button class="btn g" data-go="res/${S.hist.indexOf(h)}">분석 보기</button>`:''}</div></div>`}).join('')}</div>
+  app.innerHTML=`<h1>모의고사</h1><p>작년 기출과 같은 순서와 배점이에요. 객관식 19문항(96점)과 논술형 1문항(4점), 45분.</p><div class="list">${MOCKS.map(m=>{const h=S.hist.filter(x=>x.set===m.id).pop(),c=S.ex[m.id];return`<div class="paper" style="margin:0"><div class="row"><div class="g"><b>${m.title}</b><br><span class="s">${m.sub}</span></div>${h?`<b style="color:var(--green);font-size:1.4rem">${score(h).tot}점</b>`:''}</div><div class="row" style="margin-top:12px"><button class="btn p g" data-go="exam/${m.id}">${c?'이어서 풀기':h?'다시 풀기':'시작하기'}</button>${h?`<button class="btn g" data-go="res/${S.hist.indexOf(h)}">분석 보기</button>`:''}</div></div>`}).join('')}</div>
   ${S.hist.length?`<h2>점수 기록</h2><div class="paper"><table style="margin:0"><tr><th>날짜</th><th>시험</th><th>객관식</th><th>총점</th></tr><tr><td>처음</td><td>작년 기출</td><td>11/19</td><td>55.4점<br><small>논술 제외</small></td></tr>${S.hist.map((h,i)=>{const s=score(h),d=new Date(h.at);return`<tr><td>${d.getMonth()+1}/${d.getDate()}</td><td><button data-go="res/${i}" style="text-decoration:underline;padding:0">${setOf(h.set).title}</button></td><td>${s.ok}/19</td><td>${s.tot}점</td></tr>`}).join('')}</table></div>`:''}
   <h2>풀 때 이렇게</h2><div class="paper"><ul style="margin:0"><li>헷갈리면 문제 아래 <b>△ 헷갈려요</b>를 눌러 두세요. 채점할 때 따로 분석해요.</li><li>다 풀고 시간이 남으면 1~9번부터 다시 보세요.</li><li>중간에 나가도 답은 저장돼요.</li></ul></div>`;
 }
@@ -603,7 +616,7 @@ function submit(id){
   S.hist.push({set:id,at:Date.now(),a:e.a,f:e.f,t:e.t,w,ck,r:{}});delete S.ex[id];save();location.replace('#res/'+(S.hist.length-1));
 }
 function score(h){const m=setOf(h.set);let p=0,ok=0;m.qs.slice(0,19).forEach((q,i)=>{if(h.a[q.id]===q.a){p+=POINTS[i];ok++}});const es=m.qs[19].chk.reduce((s,c,i)=>s+(h.ck[i]?c[1]:0),0);return{ok,es,tot:Math.round((p+es)*10)/10}}
-const WHY=['개념을 몰랐어요','문제를 잘못 읽었어요','둘 중에 헷갈렸어요'];
+const WHY=['개념이 헷갈렸어요','문제를 잘못 읽었어요','둘 중에 고민했어요'];const CHEER=['맞았어요!','정확해요!','규칙을 제대로 썼어요!','좋아요, 이제 내 거예요!'];
 const WHYFB=['개념 카드를 다시 읽고 드릴을 한 판 해요.','문제에서 묻는 말(않은, ~끼리, 밑줄 친)에 동그라미를 치고 풀어요.','헷갈린 두 선지의 차이를 한 문장으로 써 봐요.'];
 function vRes(i){
   const h=S.hist[i];if(!h)return go('mock');
@@ -613,31 +626,31 @@ function vRes(i){
   const sure=wr.filter(q=>h.a[q.id]&&!h.f[q.id]),luck=mc.filter(q=>good(q)&&h.f[q.id]),blank=wr.filter(q=>!h.a[q.id]);
   const gr=mc.slice(0,9).filter(good).length,prev=S.hist.slice(0,i).filter(x=>x.set===h.set).pop(),min=Math.round(h.t/60);
   const num=q=>m.qs.indexOf(q)+1,nums=a=>a.map(num).join(', ')+'번',pts=[];
-  pts.push(gr>3?`문법(1~9번)은 ${gr}/9. 작년 기출의 3/9보다 ${gr-3}개 더 맞혔어요.`:`문법(1~9번)은 ${gr}/9. 점수를 가장 크게 올릴 수 있는 곳이에요.`);
-  if(sure.length)pts.push(`<b>${nums(sure)}</b>: △ 표시 없이 틀렸어요. 맞다고 믿은 규칙이 잘못됐을 수 있으니 해설을 꼭 읽어요.`);
-  if(luck.length)pts.push(`<b>${nums(luck)}</b>: 헷갈렸지만 맞혔어요. 다음에는 틀릴 수 있으니 해설로 확인해요.`);
+  pts.push(s.ok>11?`<b>${s.ok}문제</b> 맞혔어요. 작년 기출보다 ${s.ok-11}개 더! 목표 17개까지 ${Math.max(0,17-s.ok)}개 남았어요.`:`<b>${s.ok}문제</b> 맞혔어요. 아래 ‘점수 올릴 곳’만 채우면 금방 올라가요.`);pts.push(gr>3?`문법(1~9번) ${gr}/9. 작년 3/9보다 ${gr-3}개 늘었어요.`:`문법(1~9번) ${gr}/9. 열쇠 1~3을 열면 여기가 가장 크게 올라요.`);
+  if(sure.length)pts.push(`<b>${nums(sure)}</b>: 확신하고 골랐는데 답이 달랐어요. 해설을 읽으면 규칙 하나가 바로잡혀요.`);
+  if(luck.length)pts.push(`<b>${nums(luck)}</b>: 헷갈렸지만 맞혔어요. 감이 좋아요! 해설로 확실하게 다져요.`);
   if(blank.length)pts.push(`<b>${nums(blank)}</b>: 비워 두었어요. 아닌 선지를 지우고 남은 것 중에서라도 꼭 골라요.`);
   if(h.t<1800&&wr.length)pts.push(`${Math.max(1,min)}분 만에 끝냈어요. 시간이 ${45-Math.max(1,min)}분 남으니 1~9번을 한 번 더 쪼개 보고 내요.`);
   if(h.t>2700)pts.push(`시험 시간 45분을 ${Math.ceil((h.t-2700)/60)}분 넘겼어요. 지문 문제는 질문을 먼저 읽고 지문으로 가요.`);
-  if(prev){const d=Math.round((s.tot-score(prev).tot)*10)/10;pts.push(d>0?`지난번보다 ${d}점 올랐어요.`:d<0?`지난번보다 ${-d}점 내려갔어요.`:'지난번과 점수가 같아요.')}
+  if(prev){const d=Math.round((s.tot-score(prev).tot)*10)/10;pts.push(d>0?`지난번보다 ${d}점 올랐어요!`:d<0?`지난번보다 ${-d}점 낮아요. 컨디션 탓일 수 있어요. 다시 잡기로 회복해요.`:'지난번과 점수가 같아요. 다시 잡기로 한 단계 올려요.')}
   const cnt=[0,1,2].map(k=>wr.filter(q=>h.r[q.id]===k).length),mx=Math.max(...cnt);
-  app.innerHTML=back('mock','모의고사')+`<h1>${m.title} 채점 결과</h1><div class="paper"><div class="score">${s.tot}<small style="font-size:1.2rem">점</small></div><p class="s">객관식 ${s.ok}/19 · 논술형 ${s.es}/4 · ${mmss(h.t)} 걸림</p>
+  app.innerHTML=back('mock','모의고사')+`<h1>${m.title} 결과</h1><div class="paper"><div class="score">${s.tot}<small style="font-size:1.2rem">점</small></div><p class="s">객관식 ${s.ok}/19 · 논술형 ${s.es}/4 · ${mmss(h.t)} 걸림</p>
   <div class="sheet">${mc.map((q,j)=>`<div>${j+1}${good(q)?CIR:SLA}</div>`).join('')}</div></div>
-  <h2>분석</h2><div class="paper"><ul style="margin:0">${pts.map(p=>`<li style="margin-bottom:6px">${p}</li>`).join('')}</ul></div>
+  <h2>오늘의 한 줄 평</h2><div class="paper"><ul style="margin:0">${pts.map(p=>`<li style="margin-bottom:6px">${p}</li>`).join('')}</ul></div>
   <div class="paper">${skillBars(st)}</div>
-  ${sk.length?`<h2>틀린 패턴과 처방</h2><div class="list">${sk.map(k=>`<div class="paper" style="margin:0"><b>${SKILLS[k].n}</b><br><span class="s">${nums(wr.filter(q=>q.t===k))}${PAST.some(p=>p.t===k)?' · 기출에서도 틀린 유형':''}</span><p style="margin-top:6px">${SKILLS[k].fb}</p><div class="row"><button class="btn" data-go="l/${SKILLS[k].les}">개념 다시 보기</button><button class="btn" data-start="${k}">비슷한 문제 풀기</button></div></div>`).join('')}</div>`:'<div class="paper"><b>객관식을 모두 맞혔어요!</b></div>'}
-  ${wr.length?`<h2>틀린 문제 리뷰</h2><p>해설을 읽고, 왜 틀렸는지 직접 골라요.</p>${mx?`<p class="rule">${WHY.map((t,k)=>cnt[k]?`${t} ${cnt[k]}개`:'').filter(Boolean).join(' · ')}<br><b>${WHYFB[cnt.indexOf(mx)]}</b></p>`:''}${wr.map(q=>rev(q,h,num(q),i)).join('')}`:''}
+  ${sk.length?`<h2>점수 올릴 곳</h2><p class="s">여기만 채우면 다음 회차에 바로 올라요.</p><div class="list">${sk.map(k=>`<div class="paper" style="margin:0"><b>${SKILLS[k].n}</b><br><span class="s">${nums(wr.filter(q=>q.t===k))}${PAST.some(p=>p.t===k)?' · 작년에도 나온 함정':''}</span><p style="margin-top:6px">${SKILLS[k].fb}</p><div class="row"><button class="btn" data-go="l/${SKILLS[k].les}">개념 다시 보기</button><button class="btn" data-start="${k}">비슷한 문제 풀기</button></div></div>`).join('')}</div>`:'<div class="paper good"><b>객관식을 모두 맞혔어요! 이대로 시험 보러 가요.</b></div>'}
+  ${wr.length?`<h2>다시 잡을 문제</h2><p>해설을 읽고, 왜 헷갈렸는지 골라요. 이유를 알면 다음엔 안 속아요.</p>${mx?`<p class="rule">${WHY.map((t,k)=>cnt[k]?`${t} ${cnt[k]}개`:'').filter(Boolean).join(' · ')}<br><b>${WHYFB[cnt.indexOf(mx)]}</b></p>`:''}${wr.map(q=>rev(q,h,num(q),i)).join('')}`:''}
   <h2>논술형</h2><div class="paper">${qCard(es,'1')}<p><b>내 답안</b><br>${h.w?esc(h.w):'쓰지 않았어요.'}</p><p><b>모범 답안</b><br>${es.model}</p><div class="ex"><p>앱이 낱말만 보고 먼저 채점했어요. 모범 답안과 비교해서 직접 고쳐요.</p>${es.chk.map((c,k)=>`<label class="ck"><input type="checkbox" data-ck="${i}:${k}" ${h.ck[k]?'checked':''}><span>${c[0]} <small>${c[1]}점</small></span></label>`).join('')}<p>${es.ex}</p></div></div>
   <details class="paper"><summary>맞힌 문제 해설도 보기</summary>${mc.filter(good).map(q=>`<div style="border-top:1px solid var(--line);padding:18px 0">${passBox(q.p)}${qCard(q,num(q),{pick:h.a[q.id],done:1})}${exBox(q,h.a[q.id])}</div>`).join('')}</details>
-  ${wr.length?`<button class="btn p w" data-retry="${i}">틀린 문제만 다시 풀기</button>`:''}`;
+  ${wr.length?`<button class="btn p w" data-retry="${i}">이 문제들 다시 잡기</button>`:''}`;
 }
-const rev=(q,h,n,i)=>`<div class="paper" id="r${q.id}">${passBox(q.p)}${qCard(q,n,{pick:h.a[q.id],done:1})}${exBox(q,h.a[q.id])}<p style="margin:14px 0 6px"><b>왜 틀렸나요?</b></p><div class="chips">${WHY.map((t,k)=>`<button class="chip ${h.r[q.id]===k?'on':''}" data-why="${i}:${q.id}:${k}" aria-pressed="${h.r[q.id]===k}">${t}</button>`).join('')}</div></div>`;
+const rev=(q,h,n,i)=>`<div class="paper" id="r${q.id}">${passBox(q.p)}${qCard(q,n,{pick:h.a[q.id],done:1})}${exBox(q,h.a[q.id])}<p style="margin:14px 0 6px"><b>왜 헷갈렸을까요?</b></p><div class="chips">${WHY.map((t,k)=>`<button class="chip ${h.r[q.id]===k?'on':''}" data-why="${i}:${q.id}:${k}" aria-pressed="${h.r[q.id]===k}">${t}</button>`).join('')}</div></div>`;
 
 /* 오답노트 */
 function vNote(){
   const ids=wrongIds(),by={},any=Object.keys(S.q).length;ids.forEach(id=>(by[ALL[id].t]||(by[ALL[id].t]=[])).push(id));
   const ks=Object.keys(by).sort((a,b)=>by[b].length-by[a].length);
-  app.innerHTML=`<h1>오답노트</h1>${ids.length?`<p>다시 풀어서 맞히면 노트에서 빠져요.</p><button class="btn p w" data-note="all">${ids.length}문제 모두 다시 풀기</button><h2>유형별</h2><div class="list">${ks.map(k=>`<button class="li" data-note="${k}"><span class="g"><b>${SKILLS[k].n}</b><span class="s">${SKILLS[k].fb}</span></span><span class="r bad">${by[k].length}개</span></button>`).join('')}</div>`:`<div class="paper"><p>${any?'남은 오답이 없어요. 모의고사에 도전해요.':'문제를 풀면 틀린 것만 여기에 모여요.'}</p><button class="btn p" data-go="${any?'mock':'prac'}">${any?'모의고사 풀기':'문제 풀러 가기'}</button></div>`}`;
+  app.innerHTML=`<h1>다시 잡기</h1>${ids.length?`<p>한 번 더 풀어서 맞히면 여기서 사라져요. 하나씩 지워 봐요!</p><button class="btn p w" data-note="all">${ids.length}문제 다시 잡기</button><h2>유형별</h2><div class="list">${ks.map(k=>`<button class="li" data-note="${k}"><span class="g"><b>${SKILLS[k].n}</b><span class="s">${SKILLS[k].fb}</span></span><span class="r">${by[k].length}개</span></button>`).join('')}</div>`:`<div class="paper"><p>${any?'다 잡았어요! 모의고사로 실력을 확인해 봐요.':'문제를 풀다가 헷갈린 것만 여기에 모여요.'}</p><button class="btn p" data-go="${any?'mock':'prac'}">${any?'모의고사 풀기':'문제 풀러 가기'}</button></div>`}`;
 }
 
 /* 다시 그린 뒤에도 보던 자리를 지킨다 */
