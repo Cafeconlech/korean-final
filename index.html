@@ -661,7 +661,7 @@ document.addEventListener('click',ev=>{
   if(d.start){const weak=d.start==='weak',ks=weak?WEAK:d.start.split(',');
     let l=PRACTICE.concat(UNIT2).filter(q=>ks.includes(q.t));l=weak?order(shuf(l)).slice(0,15):order(l);return start(l,H==='q'?'prac':H)}
   if(d.pick){const[id,k]=d.pick.split(':');
-    if(H.startsWith('exam/')){const M=setOf(H.slice(5)),e=S.ex[M.id],n=M.qs.findIndex(q=>q.id===id);e.a[id]=e.a[id]===+k?undefined:+k;save();document.querySelector(`[data-card="${id}"]`).innerHTML=qCard(ALL[id],n+1,{pick:e.a[id],pt:POINTS[n]});drawOmr(M);const f=document.querySelector(`[data-pick="${id}:${k}"]`);return f&&f.focus({preventScroll:true})}
+    if(H.startsWith('exam/')){const M=setOf(H.slice(5)),e=S.ex[M.id],n=M.qs.findIndex(q=>q.id===id);e.a[id]=e.a[id]===+k?undefined:+k;save();{const mc=mcOf(M);LOG('모의고사 푸는 중',M.title,mc.filter(q=>e.a[q.id]).length+'/'+mc.length+'개')}document.querySelector(`[data-card="${id}"]`).innerHTML=qCard(ALL[id],n+1,{pick:e.a[id],pt:POINTS[n]});drawOmr(M);const f=document.querySelector(`[data-pick="${id}:${k}"]`);return f&&f.focus({preventScroll:true})}
     P.pick=+k;const ok=P.pick===ALL[id].a;rec(id,+k,ok);
     if(P.q.indexOf(id)===P.i){P.done++;if(ok)P.ok++;else P.q.push(id)}
     keep('.q',vQ);const v=$('.ex');return v&&v.scrollIntoView({block:'nearest'})}
@@ -693,6 +693,13 @@ function flush(){if(!LOGURL||flush.busy||navigator.onLine===false)return;let q;t
   .catch(()=>{flush.busy=0})}
 addEventListener('visibilitychange',()=>{if(document.hidden)flush()});addEventListener('online',flush);addEventListener('pageshow',()=>setTimeout(flush,800));
 try{if(!localStorage.getItem('hy_sync_'+SUBJ)){localStorage.setItem('hy_sync_'+SUBJ,'1');const n=Object.keys(S.q).length;if(n||S.hist.length)LOG('요약','앱 업데이트 전 기록','문제 '+n+'개 · 개념 '+Object.keys(S.les).length+'개',S.hist.length?'모의고사 '+S.hist.map(h=>score(h).tot+'점').join(', '):'')}}catch(e){}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+{const UA=navigator.userAgent,KK=/KAKAOTALK/i.test(UA),INAPP=KK||/NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp|; wv\)/i.test(UA);
+const BR=KK?'카카오톡':/NAVER/i.test(UA)?'네이버앱':/Instagram/i.test(UA)?'인스타그램':INAPP?'앱 안 브라우저':navigator.standalone?'홈 화면 앱':/CriOS|Chrome/i.test(UA)?'크롬':/Safari/i.test(UA)?'사파리':'기타';
+LOG('접속','앱 열기',BR,/iPad/.test(UA)||(/Macintosh/.test(UA)&&'ontouchend' in document)?'아이패드':/iPhone/.test(UA)?'아이폰':/Android/.test(UA)?'안드로이드':'컴퓨터');
+if(INAPP){const d=document.createElement('div');d.setAttribute('role','alert');d.style.cssText='position:sticky;top:0;z-index:50;background:#FFF1D6;color:#5a3b00;padding:12px 16px;font-size:.95rem;line-height:1.5;border-bottom:1px solid #f0d49a';
+d.innerHTML='<b>'+BR+' 안에서 열려 있어요.</b> 여기서는 나갔다 들어오면 푼 문제가 지워질 수 있어요. 사파리나 크롬에서 열어 주세요. <button id="openext" style="margin-left:6px;padding:6px 12px;border-radius:999px;border:0;background:#5a3b00;color:#fff;font-weight:700">'+(KK?'사파리로 열기':'주소 복사')+'</button>';
+document.body.prepend(d);d.querySelector('#openext').onclick=()=>{if(KK){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href.split('#')[0])}else{try{navigator.clipboard.writeText(location.href.split('#')[0]);d.querySelector('#openext').textContent='복사했어요. 사파리 주소창에 붙여 넣어요'}catch(e){}}}}}
 setTimeout(flush,1500);
 addEventListener('hashchange',route);route();
 
