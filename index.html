@@ -686,11 +686,12 @@ function route(){
 /* 공부 기록을 보호자 구글 시트로 보낸다. 주소가 비어 있거나 인터넷이 없으면 휴대폰에 모아 두었다가 나중에 보낸다. */
 const LOGURL='https://script.google.com/macros/s/AKfycbynhkHNbrgSu_udQvjj07dXknzKr-mOsLj-Lu0xsU_cWaOaceYRF88u_0UwxVUmVX-6/exec',LOGKEY='M_MtKnOS7WRykdvk',SUBJ='국어',LQ='hy_logq_'+SUBJ;
 function LOG(type,label,result,memo){if(LOG.mute)return;try{if(localStorage.getItem('hy_nolog'))return;const q=JSON.parse(localStorage.getItem(LQ)||'[]');q.push([Date.now(),SUBJ,type,label,result,memo||'']);localStorage.setItem(LQ,JSON.stringify(q.slice(-3000)));clearTimeout(LOG.t);LOG.t=setTimeout(flush,3000)}catch(e){}}
-function flush(){if(!LOGURL||flush.busy||navigator.onLine===false)return;let q;try{q=JSON.parse(localStorage.getItem(LQ)||'[]')}catch(e){return}if(!q.length)return;const part=q.slice(0,200);flush.busy=1;
-  fetch(LOGURL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({key:LOGKEY,rows:part})})
-  .then(()=>{const now=JSON.parse(localStorage.getItem(LQ)||'[]');localStorage.setItem(LQ,JSON.stringify(now.slice(part.length)));flush.busy=0;if(now.length>part.length)setTimeout(flush,1000)})
+function flush(){if(!LOGURL||flush.busy||navigator.onLine===false)return;let q;try{q=JSON.parse(localStorage.getItem(LQ)||'[]')}catch(e){return}if(!q.length)return;const part=q.slice(0,200),body=JSON.stringify({key:LOGKEY,rows:part});const done=()=>{const now=JSON.parse(localStorage.getItem(LQ)||'[]');localStorage.setItem(LQ,JSON.stringify(now.slice(part.length)));return now};
+  if(document.hidden&&navigator.sendBeacon){try{if(navigator.sendBeacon(LOGURL,new Blob([body],{type:'text/plain'})))done()}catch(e){}return}
+  flush.busy=1;fetch(LOGURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body})
+  .then(()=>{const now=done();flush.busy=0;if(now.length>part.length)setTimeout(flush,1000)})
   .catch(()=>{flush.busy=0})}
-addEventListener('visibilitychange',()=>{if(document.hidden)flush()});addEventListener('online',flush);
+addEventListener('visibilitychange',()=>{if(document.hidden)flush()});addEventListener('online',flush);addEventListener('pageshow',()=>setTimeout(flush,800));
 try{if(!localStorage.getItem('hy_sync_'+SUBJ)){localStorage.setItem('hy_sync_'+SUBJ,'1');const n=Object.keys(S.q).length;if(n||S.hist.length)LOG('요약','앱 업데이트 전 기록','문제 '+n+'개 · 개념 '+Object.keys(S.les).length+'개',S.hist.length?'모의고사 '+S.hist.map(h=>score(h).tot+'점').join(', '):'')}}catch(e){}
 setTimeout(flush,1500);
 addEventListener('hashchange',route);route();
