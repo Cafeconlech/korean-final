@@ -684,7 +684,7 @@ function route(){
   document.querySelectorAll('nav button').forEach(n=>n.classList.toggle('on',n.dataset.go===t));scrollTo(0,0);
 }
 /* 공부 기록을 보호자 구글 시트로 보낸다. 주소가 비어 있거나 인터넷이 없으면 휴대폰에 모아 두었다가 나중에 보낸다. */
-const LOGURL='',LOGKEY='M_MtKnOS7WRykdvk',SUBJ='국어',LQ='hy_logq_'+SUBJ;
+const LOGURL='https://script.google.com/macros/s/AKfycbynhkHNbrgSu_udQvjj07dXknzKr-mOsLj-Lu0xsU_cWaOaceYRF88u_0UwxVUmVX-6/exec',LOGKEY='M_MtKnOS7WRykdvk',SUBJ='국어',LQ='hy_logq_'+SUBJ;
 function LOG(type,label,result,memo){if(LOG.mute)return;try{if(localStorage.getItem('hy_nolog'))return;const q=JSON.parse(localStorage.getItem(LQ)||'[]');q.push([Date.now(),SUBJ,type,label,result,memo||'']);localStorage.setItem(LQ,JSON.stringify(q.slice(-3000)));clearTimeout(LOG.t);LOG.t=setTimeout(flush,3000)}catch(e){}}
 function flush(){if(!LOGURL||flush.busy||navigator.onLine===false)return;let q;try{q=JSON.parse(localStorage.getItem(LQ)||'[]')}catch(e){return}if(!q.length)return;const part=q.slice(0,200);flush.busy=1;
   fetch(LOGURL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({key:LOGKEY,rows:part})})
