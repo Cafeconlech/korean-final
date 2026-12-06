@@ -481,7 +481,7 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const mmss=s=>(s<0?'-':'')+String(Math.abs(s)/60|0).padStart(2,'0')+':'+String(Math.abs(s)%60).padStart(2,'0');
 const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
 const back=(h,t)=>`<button class="back" data-go="${h}">← ${t}</button>`;
-const rec=(id,pick,ok)=>{const D0=S.day||(S.day={});D0[today()]=(D0[today()]||0)+1;const r=S.q[id]||(S.q[id]={n:0,ok:0});r.n++;if(ok)r.ok++;r.last=ok?1:0;r.pick=pick;save()};
+const rec=(id,pick,ok)=>{const D0=S.day||(S.day={});D0[today()]=(D0[today()]||0)+1;const r=S.q[id]||(S.q[id]={n:0,ok:0});r.n++;if(ok)r.ok++;r.last=ok?1:0;r.pick=pick;save();const Q=ALL[id];if(Q)LOG('문제',SKILLS[Q.t].n,ok?'맞음':'다시',id)};
 const wrongIds=()=>Object.keys(S.q).filter(id=>S.q[id].last===0&&ALL[id]);
 const pastSet=new Set(PAST.map(p=>p.n));
 let tick=null,P=null,D=null;
@@ -554,7 +554,7 @@ function vLearn(){
 }
 function vLesson(id){
   const l=LESSONS.find(x=>x.id===id);if(!l)return go('learn');
-  S.les[id]=1;save();const n=LESSONS[LESSONS.indexOf(l)+1];
+  S.les[id]=1;save();LOG('개념',l.n,'읽음');const n=LESSONS[LESSONS.indexOf(l)+1];
   app.innerHTML=back('learn','배우기')+`<h1>${l.n}</h1><p class="s">${l.hot}</p><div class="paper">${fmt(l.h)}</div><div class="row">${l.dr?`<button class="btn p g" data-go="d/${l.dr}">드릴로 익히기</button>`:''}<button class="btn ${l.dr?'':'p'} g" data-start="${l.sk.join(',')}">문제로 확인하기</button></div>${n?`<p style="margin-top:14px"><button class="btn w" data-go="l/${n.id}">다음: ${n.n}</button></p>`:''}`;
 }
 
@@ -563,7 +563,7 @@ const hl=s=>s.replace('[','<mark>').replace(']','</mark>');
 function vDrill(id){const d=DRILLS[id];if(!d)return go('learn');D={id,i:0,ok:0,miss:[],it:shuf(d.it).slice(0,12)};drawD()}
 function drawD(pick){
   const d=DRILLS[D.id];
-  if(D.i>=D.it.length){S.dr[D.id]=Math.max(S.dr[D.id]||0,D.ok);save();
+  if(D.i>=D.it.length){S.dr[D.id]=Math.max(S.dr[D.id]||0,D.ok);save();LOG('드릴',d.n,D.ok+'/12');
     app.innerHTML=back('learn','배우기')+`<h1>${d.n}</h1><div class="paper"><div class="score">${D.ok}<small>/12</small></div>${D.miss.length?`<p style="margin-top:10px"><b>다시 볼 것</b></p><ul>${D.miss.map(m=>`<li><b>${hl(m[0])}</b>: ${d.mc?m[1]:d.c.find(c=>c[0]===m[1])[1]+' ('+m[2]+')'}</li>`).join('')}</ul>`:'<p>모두 맞혔어요! 이 규칙은 이제 내 거예요.</p>'}</div><button class="btn p w" data-d="re">한 판 더</button>`;return}
   const x=D.it[D.i],done=pick!=null;
   if(d.mc&&!D.opts)D.opts=shuf([x[1],...shuf(d.it.filter(y=>y[1]!==x[1]).map(y=>y[1])).slice(0,3)]);
@@ -611,9 +611,9 @@ function drawOmr(m){const e=S.ex[m.id],mc=m.qs.slice(0,19),n=mc.filter(q=>e.a[q.
   $('#omrbox').innerHTML=`<b>답안 확인</b> <span class="s">${n===19?'모두 골랐어요':'빈칸 '+(19-n)+'개'}${f?' · 빨간 줄은 △ 표시한 문제':''}</span><div class="omr" style="margin:12px 0">${mc.map((q,i)=>`<button class="${e.a[q.id]?'d':''} ${e.f[q.id]?'f':''}" data-jump="q${i+1}" aria-label="${i+1}번으로 가기">${i+1}</button>`).join('')}</div><button class="btn p w" data-submit="${m.id}">${n===19?'채점하기':'빈칸이 있어도 채점하기'}</button>`}
 function submit(id){
   const m=setOf(id),e=S.ex[id];clearInterval(tick);
-  m.qs.slice(0,19).forEach(q=>rec(q.id,e.a[q.id]||0,e.a[q.id]===q.a));
+  LOG.mute=1;m.qs.slice(0,19).forEach(q=>rec(q.id,e.a[q.id]||0,e.a[q.id]===q.a));LOG.mute=0;
   const w=(e.w||'').replace(/\s+/g,' ').trim(),ck=m.qs[19].chk.map(c=>w&&new RegExp(c[2]).test(w)?1:0);
-  S.hist.push({set:id,at:Date.now(),a:e.a,f:e.f,t:e.t,w,ck,r:{}});delete S.ex[id];save();location.replace('#res/'+(S.hist.length-1));
+  S.hist.push({set:id,at:Date.now(),a:e.a,f:e.f,t:e.t,w,ck,r:{}});{const s0=score(S.hist[S.hist.length-1]);LOG('모의고사',m.title,s0.tot+'점','객관식 '+s0.ok+'개 맞힘 · '+Math.max(1,Math.round(e.t/60))+'분')}delete S.ex[id];save();location.replace('#res/'+(S.hist.length-1));
 }
 function score(h){const m=setOf(h.set);let p=0,ok=0;m.qs.slice(0,19).forEach((q,i)=>{if(h.a[q.id]===q.a){p+=POINTS[i];ok++}});const es=m.qs[19].chk.reduce((s,c,i)=>s+(h.ck[i]?c[1]:0),0);return{ok,es,tot:Math.round((p+es)*10)/10}}
 const WHY=['개념이 헷갈렸어요','문제를 잘못 읽었어요','둘 중에 고민했어요'];const CHEER=['맞았어요!','정확해요!','규칙을 제대로 썼어요!','좋아요, 이제 내 거예요!'];
@@ -683,6 +683,16 @@ function route(){
   const t={past:'learn',l:'learn',d:'learn',q:'prac',exam:'mock',res:'mock'}[a]||a;
   document.querySelectorAll('nav button').forEach(n=>n.classList.toggle('on',n.dataset.go===t));scrollTo(0,0);
 }
+/* 공부 기록을 보호자 구글 시트로 보낸다. 주소가 비어 있거나 인터넷이 없으면 휴대폰에 모아 두었다가 나중에 보낸다. */
+const LOGURL='',LOGKEY='M_MtKnOS7WRykdvk',SUBJ='국어',LQ='hy_logq_'+SUBJ;
+function LOG(type,label,result,memo){if(LOG.mute)return;try{if(localStorage.getItem('hy_nolog'))return;const q=JSON.parse(localStorage.getItem(LQ)||'[]');q.push([Date.now(),SUBJ,type,label,result,memo||'']);localStorage.setItem(LQ,JSON.stringify(q.slice(-3000)));clearTimeout(LOG.t);LOG.t=setTimeout(flush,3000)}catch(e){}}
+function flush(){if(!LOGURL||flush.busy||navigator.onLine===false)return;let q;try{q=JSON.parse(localStorage.getItem(LQ)||'[]')}catch(e){return}if(!q.length)return;const part=q.slice(0,200);flush.busy=1;
+  fetch(LOGURL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({key:LOGKEY,rows:part})})
+  .then(()=>{const now=JSON.parse(localStorage.getItem(LQ)||'[]');localStorage.setItem(LQ,JSON.stringify(now.slice(part.length)));flush.busy=0;if(now.length>part.length)setTimeout(flush,1000)})
+  .catch(()=>{flush.busy=0})}
+addEventListener('visibilitychange',()=>{if(document.hidden)flush()});addEventListener('online',flush);
+try{if(!localStorage.getItem('hy_sync_'+SUBJ)){localStorage.setItem('hy_sync_'+SUBJ,'1');const n=Object.keys(S.q).length;if(n||S.hist.length)LOG('요약','앱 업데이트 전 기록','문제 '+n+'개 · 개념 '+Object.keys(S.les).length+'개',S.hist.length?'모의고사 '+S.hist.map(h=>score(h).tot+'점').join(', '):'')}}catch(e){}
+setTimeout(flush,1500);
 addEventListener('hashchange',route);route();
 
 </script></body></html>
